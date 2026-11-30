@@ -1,0 +1,73 @@
+---
+title: "IRP"
+format: html
+editor: visual
+---
+
+```{r}
+library(haven)
+library(dplyr)
+library(ggplot2)
+library(survey)
+library(broom)
+```
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+
+#load data
+reproductive <- read_xpt("RHQ_J.XPT")
+sleep <- read_xpt("SLQ_J.XPT")
+demographics <- read_xpt("DEMO_J.XPT")
+
+#filter data
+sleep_selected <- sleep %>%
+  select(SEQN, SLD012, SLD013)
+
+reproductive_selected <- reproductive %>%
+  select(SEQN, RHQ010, RHQ031, RHD043, RHQ060)
+
+demographics_selected <- demographics %>%
+  select(
+    SEQN,
+    RIAGENDR,
+    RIDAGEYR,
+    WTMEC2YR,
+    SDMVPSU,
+    SDMVSTRA
+  )
+
+#combine data
+combined <- demographics_selected %>%
+  left_join(reproductive_selected, by = "SEQN") %>%
+  left_join(sleep_selected, by = "SEQN")
+
+women <- combined %>%
+  filter(
+    RIAGENDR == 2,
+    RIDAGEYR >= 20
+  )
+
+#menstrual history categories
+women <- women %>%
+  mutate(
+    menstrual_status = case_when(
+
+      RHQ031 == 1 ~
+        "Had a period in past 12 months",
+
+      RHQ031 == 2 & RHD043 == 7 ~
+        "Menopause",
+
+      TRUE ~ NA_character_
+    )
+  )
+
+```
