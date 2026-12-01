@@ -71,3 +71,138 @@ women <- women %>%
   )
 
 ```
+
+
+```{r}
+women <- women %>%
+  mutate(
+    sleep_hours = as.numeric(SLD012),
+
+    sleep_hours = ifelse(
+      sleep_hours %in% c(2, 14),
+      NA,
+      sleep_hours
+    )
+  )
+```
+
+```{r}
+analysis_data <- women %>%
+  filter(
+    !is.na(menstrual_status),
+    !is.na(sleep_hours),
+    !is.na(WTMEC2YR),
+    WTMEC2YR > 0
+  )
+```
+
+```{r}
+
+
+# Prepare the combined data with analysis variables
+
+combined_clean <- combined %>%
+  mutate(
+    sleep_hours = as.numeric(SLD012),
+
+    sleep_hours = ifelse(
+      sleep_hours %in% c(2, 14),
+      NA,
+      sleep_hours
+    ),
+
+    menstrual_status = case_when(
+      RHQ031 == 1 ~ "Had a period",
+      RHQ031 == 2 & RHD043 == 7 ~ "Menopause",
+      TRUE ~ NA_character_
+    ),
+
+    eligible = !is.na(RIAGENDR) &
+      RIAGENDR == 2 &
+      !is.na(RIDAGEYR) &
+      RIDAGEYR >= 20 &
+      !is.na(menstrual_status) &
+      !is.na(sleep_hours)
+  )
+
+# Keep participants with valid survey design information
+
+design_data <- combined_clean %>%
+  filter(
+    !is.na(WTMEC2YR),
+    !is.na(SDMVPSU),
+    !is.na(SDMVSTRA)
+  )
+
+# Set up the NHANES survey design
+
+options(survey.lonely.psu = "adjust")
+
+nhanes_design <- svydesign(
+  ids = ~SDMVPSU,
+  strata = ~SDMVSTRA,
+  weights = ~WTMEC2YR,
+  nest = TRUE,
+  data = design_data
+)
+
+# Select the research population
+
+analysis_design <- subset(
+  nhanes_design,
+  eligible
+)
+
+sleep_means <- svyby(
+  ~sleep_hours,
+  ~menstrual_status,
+  design = analysis_design,
+  FUN = svymean,
+  na.rm = TRUE,
+  vartype = "ci"
+)
+
+sleep_means
+
+svyttest(
+  sleep_hours ~ menstrual_status,
+  design = analysis_design
+)
+
+
+model <- svyglm(
+  sleep_hours ~ menstrual_status + RIDAGEYR,
+  design = analysis_design
+)
+
+summary(model)
+
+sleep_plot_data <- as.data.frame(sleep_means)
+
+ggplot(
+  sleep_plot_data,
+  aes(
+    x = menstrual_status,
+    y = sleep_hours
+  )
+) +
+  geom_point(size = 3) +
+  geom_errorbar(
+    aes(ymin = ci_l, ymax = ci_u),
+    width = 0.15
+  ) +
+  labs(
+    title = "Average Sleep Duration by Menstrual History",
+    x = "Menstrual History",
+    y = "Average Weekday Sleep (hours)"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+group_counts <- analysis_design$variables %>%
+  count(menstrual_status, name = "Number of participants")
+
+group_counts
+```
+
