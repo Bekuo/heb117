@@ -72,7 +72,6 @@ women <- women %>%
 
 ```
 
-
 ```{r}
 women <- women %>%
   mutate(
@@ -204,5 +203,74 @@ group_counts <- analysis_design$variables %>%
   count(menstrual_status, name = "Number of participants")
 
 group_counts
+```
+
+
+
+
+
+```{r}
+
+# Sample size and participant exclusions
+
+sampling_summary <- tibble(
+  Stage = c(
+    "Total NHANES participants",
+    "Total female participants",
+    "Female participants aged 20+",
+    "Women with classifiable menstrual history",
+    "Women with classifiable history and valid sleep",
+    "Final analytic sample"
+  ),
+  N = c(
+    nrow(combined),
+    sum(combined$RIAGENDR == 2, na.rm = TRUE),
+    nrow(women),
+    sum(!is.na(women$menstrual_status)),
+    sum(!is.na(women$menstrual_status) &
+        !is.na(women$sleep_hours)),
+    nrow(analysis_design$variables)
+  )
+) %>%
+  mutate(Excluded = lag(N) - N)
+
+print(sampling_summary, n = Inf)
+
+# Final sample size by menstrual-history group
+
+group_summary <- analysis_design$variables %>%
+  count(menstrual_status, name = "N") %>%
+  mutate(Percentage = round(100 * N / sum(N), 2))
+
+print(group_summary)
+
+# Total included and excluded women aged 20+
+
+tibble(
+  Total_women_20_plus = nrow(women),
+  Final_sample_size = nrow(analysis_design$variables),
+  Total_excluded = nrow(women) -
+    nrow(analysis_design$variables)
+)
+
+# Sleep duration exclusions
+
+women %>%
+  filter(!is.na(menstrual_status)) %>%
+  summarise(
+    Less_than_3_hours = sum(SLD012 == 2, na.rm = TRUE),
+    At_least_14_hours = sum(SLD012 == 14, na.rm = TRUE),
+    Missing_sleep = sum(is.na(SLD012))
+  )
+
+# Check for invalid weights in the analytic sample
+
+analysis_design$variables %>%
+  summarise(
+    Invalid_weights = sum(
+      is.na(WTMEC2YR) | WTMEC2YR <= 0
+    )
+  )
+
 ```
 
