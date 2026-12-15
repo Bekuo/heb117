@@ -23,12 +23,13 @@ Research gap, rationale, and hypotheses	150 words
 
 ## Methods (500-800)
 
-Study Design and Data Source	90
-
-This study was a cross-sectional secondary analysis of publicly available data from the 2017–2018 National Health and Nutrition Examination Survey (NHANES). NHANES 
-
+This study was a cross-sectional secondary analysis of publicly available data from the 2017–2018 National Health and Nutrition Examination Survey (NHANES). 
+Conducted by National Center for Health Statistics (NCHS), part of the Centers for Disease Control and Prevention (CDC), NHANES aims to collect data to assess the health and nutritional status of civilian, non-institutionalized adults and children in the U.S via surveys and interviews, lab tests, and standard physical exams in Mobile Examination Clinics (MECs). The data collected by NHANES utilizes sampling weights to create a nationally representative sample. Three datasets from the 2017-2018 survey cycle were used: The Demographics Questionnaire (DEMO_J), Reproductive Health Questionnaire (RHQ_J), and Sleep Disorders Questionnaire (SLQ_J). These datasets were then merged using the unique participant identifier (SEQN), linking demographic, menstrual-history, and sleep-duration information.
 
 Study Population and Eligibility Criteria	100
+
+
+
 Variable Definitions and Data Preparation	150
 Complex Survey Design and Weighting	100
 Statistical Analysis	170
