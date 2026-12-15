@@ -6,6 +6,8 @@ format: pdf
 editor: visual
 execute:
   echo: false
+#bibliography: references.bib
+#csl: apa
 ---
 
 ## Abstract (150-250)
@@ -23,18 +25,30 @@ Research gap, rationale, and hypotheses	150 words
 
 ## Methods (500-800)
 
+### Study Design and Data Source
 This study was a cross-sectional secondary analysis of publicly available data from the 2017–2018 National Health and Nutrition Examination Survey (NHANES). 
-Conducted by National Center for Health Statistics (NCHS), part of the Centers for Disease Control and Prevention (CDC), NHANES aims to collect data to assess the health and nutritional status of civilian, non-institutionalized adults and children in the U.S via surveys and interviews, lab tests, and standard physical exams in Mobile Examination Clinics (MECs). The data collected by NHANES utilizes sampling weights to create a nationally representative sample. Three datasets from the 2017-2018 survey cycle were used: The Demographics Questionnaire (DEMO_J), Reproductive Health Questionnaire (RHQ_J), and Sleep Disorders Questionnaire (SLQ_J). These datasets were then merged using the unique participant identifier (SEQN), linking demographic, menstrual-history, and sleep-duration information.
+Conducted by National Center for Health Statistics (NCHS), part of the Centers for Disease Control and Prevention (CDC), NHANES aims to collect data to assess the health and nutritional status of civilian, non-institutionalized adults and children in the U.S via surveys and interviews, lab tests, and standard physical exams in Mobile Examination Centers (MECs). The data collected by NHANES utilizes sampling weights to enable nationally representative population estimates. Three datasets from the 2017-2018 survey cycle were used: The Demographic Variables and Sample Weights (DEMO_J), Reproductive Health Questionnaire (RHQ_J), and Sleep Disorders Questionnaire (SLQ_J). These datasets were then merged using the unique participant identifier (SEQN), linking demographic, menstrual-history, and sleep-duration information.
 
-Study Population and Eligibility Criteria	100
+### Study Population and Eligibility Criteria
+The study population was restricted to women aged 20 years and older. Participants were eligible if their self-reported menstrual history could be classified into either the recent-period or menopause group, allowing for a clearly defined comparison between the two groups. Participants were classified into the recent-period group if they reported having a period in the last 12 months.Participants reporting menstrual absence for reasons other than menopause were excluded to establish a clearly defined comparison between the two groups.
+Participants without valid continuous weekday sleep-duration measurements were excluded. Eligibility additionally required positive sampling weights and non-missing sampling strata and primary sampling units to facilitate survey-weighted analyses. This analysis was performed retaining only participants with valid data for all variables required for the statistical analyses.The sequential sample selection process is shown in @tbl-sample-selection.
+
+### Variable Definitions and Data Preparation
+
+Using the self-reported responses from RHQ_J, menstrual history, the exposure variable, was operationalized as a binary categorical variable.
+Participants reporting a menstrual period within the last 12 months (RHQ031 = 1) were classified into the recent-period group, and participants reporting menstrual absence due to menopause (RHQ031 = 2; RHD043 = 7) were classified into the menopause group. Other reasons for menstrual absence were excluded to avoid conflating menopause with other possible health conditions. The recent-period group served as the reference category.
+
+The dependent variable, usual weekday/workday sleep duration (SLD012), was treated as a continuous variable measured in half-hour increments. Responses reporting less than 3 hours or 14 hours or more were excluded because their exact durations are unavailable and grouped into categories of less than 3 and more than 14.
+
+Age (RIDAGEYR) was modeled as a continuous covariate measured in years, with ages of 80 years and older top-coded at 80. Age was included as a potential confounding variable due to its potential associations with both menstrual history and sleep duration.
+
+### Complex Survey Design and Weighting	100
 
 
 
-Variable Definitions and Data Preparation	150
-Complex Survey Design and Weighting	100
-Statistical Analysis	170
-Model Diagnostics and Sensitivity Analysis	110
-Statistical Software and Reproducibility	30
+### Statistical Analysis	170
+### Model Diagnostics and Sensitivity Analysis	110
+### Statistical Software and Reproducibility	30
 
 ```{r}
 #| label: setup
