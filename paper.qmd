@@ -8,17 +8,32 @@ execute:
   echo: false
 ---
 
-## Abstract 
+## Abstract (150-250)
 Completed abstract will go here.
 {{< pagebreak >}}
 
-## Introduction
+## Introduction (800-1500)
+
+Why sleep duration matters for human health	150 words
+Sleep health among women across the lifespan	200 words
+Menstruation, menopause, and reproductive hormones	250 words
+Existing evidence linking menopause to sleep	250 words
+Age as a potential confounding factor	200 words
+Research gap, rationale, and hypotheses	150 words
+
+## Methods (500-800)
+
+Study Design and Data Source	90
+
+This study was a cross-sectional secondary analysis of publicly available data from the 2017–2018 National Health and Nutrition Examination Survey (NHANES). NHANES 
 
 
-
-## Methods
-
-
+Study Population and Eligibility Criteria	100
+Variable Definitions and Data Preparation	150
+Complex Survey Design and Weighting	100
+Statistical Analysis	170
+Model Diagnostics and Sensitivity Analysis	110
+Statistical Software and Reproducibility	30
 
 ```{r}
 #| label: setup
@@ -31,7 +46,6 @@ library(survey)
 library(broom)
 library(knitr)
 ```
-
 
 
 ```{r}
@@ -266,6 +280,230 @@ group_counts
 ```
 
 
+```{r}
+#| label: survey-design
+#| include: false
+
+# Retain participants with valid survey design information
+survey_data <- combined %>%
+  filter(valid_design)
+
+# Construct the full NHANES complex survey design
+nhanes_design <- svydesign(
+  ids = ~SDMVPSU,
+  strata = ~SDMVSTRA,
+  weights = ~WTMEC2YR,
+  data = survey_data,
+  nest = TRUE
+)
+
+# Restrict the survey design to the eligible analytic domain
+analytic_design <- subset(
+  nhanes_design,
+  RIAGENDR == 2 &
+    RIDAGEYR >= 20 &
+    !is.na(RIDAGEYR) &
+    !is.na(menstrual_group) &
+    !is.na(weekday_sleep)
+)
+
+# Confirm that the survey and complete-case samples agree
+stopifnot(
+  nrow(analytic_design$variables) == nrow(analytic_sample)
+)
+
+# Inspect the survey design
+summary(analytic_design)
+
+# Examine survey design degrees of freedom
+degf(analytic_design)
+```
+
+```{r}
+#decriptive stats
+
+#| label: descriptive-statistics
+#| include: false
+
+# Calculate weighted mean age by menstrual-history group
+age_summary <- svyby(
+  ~RIDAGEYR,
+  ~menstrual_group,
+  design = analytic_design,
+  FUN = svymean,
+  vartype = c("se", "ci")
+)
+
+# Calculate weighted mean sleep duration by group
+sleep_summary <- svyby(
+  ~weekday_sleep,
+  ~menstrual_group,
+  design = analytic_design,
+  FUN = svymean,
+  vartype = c("se", "ci")
+)
+
+# Calculate weighted standard deviations of sleep duration
+sleep_variance <- svyby(
+  ~weekday_sleep,
+  ~menstrual_group,
+  design = analytic_design,
+  FUN = svyvar
+)
+
+sleep_sd <- sqrt(coef(sleep_variance))
+
+# Calculate weighted population proportions
+weighted_proportions <- svymean(
+  ~menstrual_group,
+  design = analytic_design
+)
+
+age_summary
+sleep_summary
+sleep_sd
+weighted_proportions
+```
+
+
+```{r}
+#| label: primary-ttest
+#| include: false
+
+# Compare weighted mean weekday sleep duration
+# between the two independent menstrual-history groups
+primary_test <- svyttest(
+  weekday_sleep ~ menstrual_group,
+  design = analytic_design
+)
+
+# Display the complete test results
+primary_test
+
+# Extract the estimated mean difference in hours
+mean_difference <- as.numeric(primary_test$estimate)
+
+# Convert the mean difference from hours to minutes
+mean_difference_minutes <- mean_difference * 60
+
+# Extract the 95% confidence interval
+primary_ci <- as.numeric(primary_test$conf.int)
+
+# Extract the unadjusted p-value
+primary_p <- primary_test$p.value
+
+mean_difference
+mean_difference_minutes
+primary_ci
+primary_p
+
+# Verify the direction of the estimated mean difference
+expected_difference <-
+  sleep_summary$weekday_sleep[
+    sleep_summary$menstrual_group == "Menopause"
+  ] -
+  sleep_summary$weekday_sleep[
+    sleep_summary$menstrual_group == "Recent period"
+  ]
+
+stopifnot(
+  isTRUE(all.equal(
+    mean_difference,
+    as.numeric(expected_difference)
+  ))
+)
+
+```
+
+
+```{r}
+#| label: age-adjusted-regression
+#| include: false
+
+# Fit the prespecified survey-weighted linear regression
+# Recent period is the reference category
+adjusted_model <- svyglm(
+  weekday_sleep ~ menstrual_group + RIDAGEYR,
+  design = analytic_design,
+  family = gaussian(link = "identity")
+)
+
+# Display model coefficients and statistical tests
+summary(adjusted_model)
+
+# Obtain coefficient estimates and 95% confidence intervals
+adjusted_results <- tidy(
+  adjusted_model,
+  conf.int = TRUE,
+  conf.level = 0.95
+)
+
+adjusted_results
+
+# Extract the menstrual-history coefficient
+menopause_result <- adjusted_results %>%
+  filter(term == "menstrual_groupMenopause")
+
+# Convert the adjusted difference to minutes
+adjusted_difference_minutes <-
+  menopause_result$estimate * 60
+
+# Extract the unadjusted p-value
+secondary_p <- menopause_result$p.value
+
+menopause_result
+adjusted_difference_minutes
+```
+
+Create a diagnostic dataset containing the fitted values and residuals.
+
+```{r}
+#| label: regression-diagnostics
+#| include: false
+
+# Extract fitted values and response residuals
+diagnostic_data <- analytic_design$variables %>%
+  mutate(
+    fitted_sleep = as.numeric(fitted(adjusted_model)),
+    residual = as.numeric(
+      residuals(adjusted_model, type = "response")
+    )
+  )
+
+summary(diagnostic_data$residual)
+```
+
+
+```{r}
+#| label: holm-correction
+#| include: false
+
+# Combine p-values from the two prespecified hypotheses
+raw_p_values <- c(
+  Unadjusted = primary_p,
+  Age_adjusted = secondary_p
+)
+
+# Apply Holm correction across both confirmatory tests
+holm_p_values <- p.adjust(
+  raw_p_values,
+  method = "holm"
+)
+
+# Summarize the inferential decisions
+hypothesis_results <- data.frame(
+  Analysis = names(raw_p_values),
+  Raw_p = as.numeric(raw_p_values),
+  Holm_p = as.numeric(holm_p_values),
+  Significant = as.numeric(holm_p_values) < 0.05
+)
+
+hypothesis_results
+```
+
+
+
+
 ## Results
 
 
@@ -282,3 +520,451 @@ kable(
   )
 )
 ```
+
+
+```{r}
+#| label: tbl-descriptive
+#| tbl-cap: "Demographic and sleep characteristics by menstrual-history group. Participant counts and percentages are unweighted; means, confidence intervals, and standard deviations are survey-weighted."
+
+# Combine unweighted counts and weighted summary statistics
+table1 <- data.frame(
+  Characteristic = c(
+    "Participants, n (%)",
+    "Mean age, years (95% CI)",
+    "Mean weekday sleep, hours (95% CI)",
+    "Sleep duration, SD (hours)"
+  ),
+
+  Recent_period = c(
+    sprintf(
+      "%d (%.1f%%)",
+      group_counts$n[1],
+      group_counts$percent[1]
+    ),
+    sprintf(
+      "%.2f (%.2f-%.2f)",
+      age_summary$RIDAGEYR[1],
+      age_summary$ci_l[1],
+      age_summary$ci_u[1]
+    ),
+    sprintf(
+      "%.2f (%.2f-%.2f)",
+      sleep_summary$weekday_sleep[1],
+      sleep_summary$ci_l[1],
+      sleep_summary$ci_u[1]
+    ),
+    sprintf("%.2f", sleep_sd[1])
+  ),
+
+  Menopause = c(
+    sprintf(
+      "%d (%.1f%%)",
+      group_counts$n[2],
+      group_counts$percent[2]
+    ),
+    sprintf(
+      "%.2f (%.2f-%.2f)",
+      age_summary$RIDAGEYR[2],
+      age_summary$ci_l[2],
+      age_summary$ci_u[2]
+    ),
+    sprintf(
+      "%.2f (%.2f-%.2f)",
+      sleep_summary$weekday_sleep[2],
+      sleep_summary$ci_l[2],
+      sleep_summary$ci_u[2]
+    ),
+    sprintf("%.2f", sleep_sd[2])
+  )
+)
+
+kable(
+  table1,
+  col.names = c(
+    "Characteristic",
+    "Recent period",
+    "Menopause"
+  ),
+  align = c("l", "c", "c")
+)
+```
+
+
+```{r}
+#| label: fig-sleep-distribution
+#| fig-cap: "Survey-weighted distribution of weekday sleep duration by menstrual-history group."
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(
+  analytic_sample,
+  aes(
+    x = weekday_sleep,
+    weight = WTMEC2YR,
+    fill = menstrual_group
+  )
+) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    binwidth = 0.5,
+    boundary = 2.75,
+    color = "white"
+  ) +
+  facet_wrap(~menstrual_group) +
+  scale_fill_manual(
+    values = c(
+      "Recent period" = "#287D8E",
+      "Menopause" = "#7768AE"
+    )
+  ) +
+  labs(
+    x = "Weekday sleep duration (hours)",
+    y = "Weighted density"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+```{r}
+#| label: fig-sleep-qq
+#| fig-cap: "Unweighted normal Q-Q plots of weekday sleep duration by menstrual-history group."
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(
+  analytic_sample,
+  aes(sample = weekday_sleep)
+) +
+  stat_qq(alpha = 0.4, size = 1) +
+  stat_qq_line(color = "red") +
+  facet_wrap(~menstrual_group) +
+  labs(
+    x = "Theoretical normal quantiles",
+    y = "Observed sleep-duration quantiles"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+#| label: fig-age-distribution
+#| fig-cap: "Survey-weighted age distributions by menstrual-history group."
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(
+  analytic_sample,
+  aes(
+    x = RIDAGEYR,
+    weight = WTMEC2YR,
+    fill = menstrual_group,
+    color = menstrual_group
+  )
+) +
+  geom_density(alpha = 0.25) +
+  scale_fill_manual(
+    values = c(
+      "Recent period" = "#287D8E",
+      "Menopause" = "#7768AE"
+    )
+  ) +
+  scale_color_manual(
+    values = c(
+      "Recent period" = "#287D8E",
+      "Menopause" = "#7768AE"
+    )
+  ) +
+  labs(
+    x = "Age (years)",
+    y = "Weighted density",
+    fill = "Menstrual history",
+    color = "Menstrual history"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+
+```{r}
+#| label: age-overlap
+#| include: false
+
+# Examine observed age ranges within each group
+age_ranges <- analytic_sample %>%
+  group_by(menstrual_group) %>%
+  summarise(
+    n = n(),
+    minimum_age = min(RIDAGEYR),
+    median_age = median(RIDAGEYR),
+    maximum_age = max(RIDAGEYR),
+    .groups = "drop"
+  )
+
+age_ranges
+
+# Identify the common observed age range
+overlap_lower <- max(age_ranges$minimum_age)
+overlap_upper <- min(age_ranges$maximum_age)
+
+# Calculate the percentage of each group within that range
+age_overlap <- analytic_sample %>%
+  group_by(menstrual_group) %>%
+  summarise(
+    n_in_overlap = sum(
+      RIDAGEYR >= overlap_lower &
+      RIDAGEYR <= overlap_upper
+    ),
+    percent_in_overlap = 100 * n_in_overlap / n(),
+    .groups = "drop"
+  )
+
+age_overlap
+
+age_overlap %>%
+  mutate(
+    percent_in_overlap = round(percent_in_overlap, 2)
+  ) %>%
+  kable(
+    col.names = c(
+      "Menstrual-history group",
+      "Participants within overlap",
+      "Percentage within overlap"
+    )
+  )
+
+```
+
+
+
+
+```{r}
+#| label: fig-mean-sleep
+#| fig-cap: "Survey-weighted mean weekday sleep duration by menstrual-history group. Error bars represent 95% confidence intervals."
+#| fig-width: 6
+#| fig-height: 4
+
+ggplot(
+  sleep_summary,
+  aes(
+    x = menstrual_group,
+    y = weekday_sleep,
+    color = menstrual_group
+  )
+) +
+  geom_point(size = 4) +
+  geom_errorbar(
+    aes(
+      ymin = ci_l,
+      ymax = ci_u
+    ),
+    width = 0.12,
+    linewidth = 0.8
+  ) +
+  scale_color_manual(
+    values = c(
+      "Recent period" = "#287D8E",
+      "Menopause" = "#7768AE"
+    )
+  ) +
+  labs(
+    x = "Menstrual-history group",
+    y = "Mean weekday sleep duration (hours)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+```{r}
+#| label: fig-residual-fitted
+#| fig-cap: "Residuals versus fitted values for the age-adjusted survey-weighted regression model."
+
+ggplot(
+  diagnostic_data,
+  aes(x = fitted_sleep, y = residual)
+) +
+  geom_point(alpha = 0.3, size = 1.3) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
+  geom_smooth(
+    aes(weight = WTMEC2YR),
+    method = "loess",
+    formula = y ~ x,
+    se = FALSE,
+    color = "red"
+  ) +
+  labs(
+    x = "Fitted weekday sleep duration (hours)",
+    y = "Residual (hours)"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+#| label: fig-residual-age
+#| fig-cap: "Regression residuals by age and menstrual-history group."
+
+ggplot(
+  diagnostic_data,
+  aes(
+    x = RIDAGEYR,
+    y = residual,
+    color = menstrual_group
+  )
+) +
+  geom_point(alpha = 0.25) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
+  geom_smooth(
+    aes(weight = WTMEC2YR),
+    method = "loess",
+    formula = y ~ x,
+    se = FALSE
+  ) +
+  facet_wrap(~menstrual_group) +
+  labs(
+    x = "Age (years)",
+    y = "Residual (hours)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+```{r}
+#| label: fig-residual-qq
+#| fig-cap: "Unweighted normal Q-Q plot of residuals from the age-adjusted survey-weighted regression model."
+
+ggplot(
+  diagnostic_data,
+  aes(sample = residual)
+) +
+  stat_qq(alpha = 0.4) +
+  stat_qq_line(color = "red") +
+  labs(
+    x = "Theoretical normal quantiles",
+    y = "Observed residual quantiles"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+#| label: tbl-main-results
+#| tbl-cap: "Unadjusted and age-adjusted differences in weekday sleep duration (menopause minus recent period). Confidence intervals are unadjusted 95% confidence intervals; p-values are presented before and after Holm correction."
+# Obtain the standard error from the t-test
+primary_se <- diff(primary_ci) /
+  (2 * qt(0.975, df = primary_test$parameter))
+
+# Combine the results of the two confirmatory analyses
+main_results <- data.frame(
+  Model = c(
+    "Unadjusted",
+    "Age-adjusted"
+  ),
+
+  Difference_hours = c(
+    mean_difference,
+    menopause_result$estimate
+  ),
+
+  Difference_minutes = c(
+    mean_difference * 60,
+    menopause_result$estimate * 60
+  ),
+
+  SE = c(
+    as.numeric(primary_se),
+    menopause_result$std.error
+  ),
+
+  CI_lower = c(
+    primary_ci[1],
+    menopause_result$conf.low
+  ),
+
+  CI_upper = c(
+    primary_ci[2],
+    menopause_result$conf.high
+  ),
+
+  Statistic = c(
+    as.numeric(primary_test$statistic),
+    menopause_result$statistic
+  ),
+
+  df = c(
+    as.numeric(primary_test$parameter),
+    adjusted_model$df.residual
+  ),
+
+  Raw_p = as.numeric(raw_p_values),
+  Holm_p = as.numeric(holm_p_values)
+)
+
+# Format the main results for the final report
+report_results <- main_results %>%
+  transmute(
+    Model,
+    `Difference (h)` = round(Difference_hours, 3),
+    `Difference (min)` = round(Difference_minutes, 1),
+    `95% CI (h)` = sprintf(
+      "%.3f to %.3f", CI_lower, CI_upper
+    ),
+    `t` = round(Statistic, 3),
+    `df` = df,
+    `Raw p` = format.pval(Raw_p, digits = 3),
+    `Holm p` = format.pval(Holm_p, digits = 3)
+  )
+
+kable(report_results)
+```
+
+
+```{r}
+#| label: fig-model-comparison
+#| fig-cap: "Unadjusted and age-adjusted mean differences in weekday sleep duration between menstrual-history groups."
+#| fig-width: 6
+#| fig-height: 3.5
+
+ggplot(
+  main_results,
+  aes(
+    x = Difference_hours,
+    y = Model
+  )
+) +
+  geom_vline(
+    xintercept = 0,
+    linetype = "dashed",
+    color = "gray50"
+  ) +
+  geom_errorbar(
+    aes(
+      xmin = CI_lower,
+      xmax = CI_upper
+    ),
+    orientation = "y",
+    width = 0.15
+  ) +
+  geom_point(
+    size = 3.5,
+    color = "#287D8E"
+  ) +
+  scale_y_discrete(
+    limits = c("Age-adjusted", "Unadjusted")
+  ) +
+  labs(
+    x = "Mean difference in weekday sleep (hours)",
+    y = NULL
+  ) +
+  theme_minimal()
+```
+
+
