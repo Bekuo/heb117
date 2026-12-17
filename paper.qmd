@@ -6,28 +6,42 @@ format: pdf
 editor: visual
 execute:
   echo: false
-#bibliography: references.bib
-#csl: apa
 ---
 
-## Abstract (150-250)
-Completed abstract will go here.
+## Abstract
+
+Menopause has been associated with increased sleep disturbances but its association with sleep duration is largely under investigated. 
+This study analyzed the relationship between menstrual history and weekday sleep duration among adult women 20 years and older in the United States, before and after adjusting for age. A cross-sectional analysis of the 2017–2018 National Health and Nutrition Examination Survey (NHANES) included 1,874 women aged 20 years and older, comprising 1,055 in the recent-period group and 819 in the menopause group. The analysis consisted of a survey-adjusted independent-groups t-test and survey-weighted linear regression. The mean weekday sleep duration was 7.72 hours and 7.76 for women in menopause and women with recent period, respectively. Neither the unadjusted difference (−0.040 hours, 95% CI [−0.178, 0.099], p = .549) nor the age-adjusted difference (0.077 hours, 95% CI [−0.285, 0.439], p = .653) was statistically significant. Both Holm-adjusted p-values were 1.000. Both analyses did not show evidence of an association between the two groups and sleep duration. Limited age overlap warrants caution when interpreting the adjusted estimate. A future longitudinal study should look at different aspects of sleep health apart from sleep duration to better characterize sleep changes associated with reproductive aging.
+
 {{< pagebreak >}}
 
-## Introduction (800-1500)
+## Introduction
 
-Why sleep duration matters for human health	150 words
-Sleep health among women across the lifespan	200 words
-Menstruation, menopause, and reproductive hormones	250 words
-Existing evidence linking menopause to sleep	250 words
-Age as a potential confounding factor	200 words
-Research gap, rationale, and hypotheses	150 words
+Sleep is one of the most basic, fundamental, biological processes essential for maintaining human health and functioning, supporting cognitive performance, emotional regulation, immune function and repair, and metabolism. The American Academy of Sleep Medicine and Sleep Research Society recommends that adults, on average, should aim to sleep at least seven hours every night (Watson et al., 2015). Lack of sleep has been reported to increase vulnerability to health conditions such as obesity,hypertension, type 2 diabetes, cardiovascular disease, and increased mortality (Itani et al., 2017). Although sleep health encompasses multiple factors including quality, timing, continuity, and regularity, sleep duration provides a quantifiable measure that can be examined across large populations. Therefore, sleep duration is important for assessing potential variations in sleep health across population groups.
+
+Sleep characteristics can vary throughout a lifespan and across sexes and reproductive stages. Women experience several physiological transitions that could affect sleep health, including puberty, menstruation, pregnancy, and menopause, and other hormonal changes. Women are more likely than men to report insomnia and difficulty going to and staying asleep (Mallampalli & Carter, 2014). Outside of biological factors, social and environmental elements may influence women's sleep patterns. Factors such as caregiving responsibilities, employment demands, and psychological stress may interact with biological changes throughout adulthood, making it difficult to attribute differences in women's sleep health exclusively to reproductive physiology. This paper will focus specifically on examining sleep duration in relation to menstrual history to clarify how reproductive aging is associated with sleep health among adult women.
+
+Menstrual cycles are regulated by the hypothalamic-pituitary-gonadal (HPG) axis, involving regulated fluctuations in reproductive hormones, including estradiol and progesterone. These hormones also maintain physiological processes of sleep like thermoregulation and neural activity. As a woman ages, declining ovarian function leads to changes in hormone concentration and menstrual regularity. During the menopausal transition, estradiol concentrations waver before eventually declining, while follicle-stimulating hormone concentrations generally increase. These hormonal changes may influence both sleep regulation and the occurrence of sleep disturbances (Baker et al., 2018)
+
+
+Natural menopause is identified retrospectively following 12 consecutive months without menstruation in the absence of another physiological or pathological cause (Harlow et al., 2012). Hormonal changes during menopause are associated with hot flashes and night sweats, among other menopausal symptoms that may contribute to difficulties maintaining sleep (Baker et al., 2018). It is important to recognize that the presence and severity of these symptoms can vary across individuals, therefore, self-reported menstrual history can therefore serve as an accessible indicator of reproductive aging in research. However, menstrual history alone cannot precisely distinguish between all reproductive stages or directly reflect circulating reproductive hormone concentrations.
+
+Previous research has identified associations between menopause and changes in sleep health, particularly regarding sleep quality and disturbances. Kravitz et al. (2008) conducted a longitudinal investigation using data from the Study of Women's Health Across the Nation (SWAN), examining sleep disturbances among 3,045 women. The study found increases in difficulties falling and staying asleep as women progressed into and through menopause, suggesting that reproductive aging may affect sleep independently of chronological aging. Sleep duration, however, is less consistent. In a study examining changes in objectively measured sleep characteristics across the menopausal transition, sleep duration did not differ significantly across menopausal groups (Matthews et al., 2021).
+
+It is important to consider chronological age when examining the relationship between menstrual history and sleep duration. Women experiencing menopause are generally older. Age is associated with changes in sleep characteristics. A meta-analysis conducted by Ohayon et al. (2004) documented age-related reductions in objectively measured total sleep time, sleep efficiency, and slow-wave sleep during adulthood. Other variables associated with age may affect sleep characteristics. For example, changes in health conditions, medication use, daily schedules, work, and social responsibilities may influence sleep duration. Because of this, age presents a potential confounding variable when investigating this relationship. Comparing sleep duration before and after adjusting for age may help distinguish these associations, although statistical adjustment cannot fully separate these interconnected biological processes.
+
+Research has previously worked to examine menopause-related sleep disturbances, however the association between menstrual history and sleep duration remains less clear. This study aimed to investigate this relationship using data from the 2017-2018 National Health and Nutrition Examination Survey (NHANES). Usual weekday sleep duration was compared between women 20 years or older who reported a menstrual period within the last 12 months and those who reported menstrual absence due to menopause. NHANES's population-based nature gives an opportunity to investigate this relationship across a broad adult range while accounting for the complex sampling design.
+
+The primary hypothesis was that mean weekday sleep duration would differ significantly between the two groups. The secondary hypothesis was that the menstrual history would remain significantly associated with weekday sleep duration after adjusting for age. Both hypotheses are nondirectional because of inconsistent evidence regarding sleep duration across reproductive stages.
 
 ## Methods
 
 ### Study Design and Data Source
 This study was a cross-sectional secondary analysis of publicly available data from the 2017–2018 National Health and Nutrition Examination Survey (NHANES). 
-Conducted by National Center for Health Statistics (NCHS), NHANES aims to collect data to assess the health and nutritional status of civilian, non-institutionalized adults and children in the U.S via surveys and interviews, lab tests, and standard physical exams (Chen wt al., 2020). The data collected by NHANES utilizes sampling weights to enable nationally representative population estimates. Three datasets from the 2017-2018 survey cycle were used: Demographic Variables and Sample Weights (DEMO_J), Reproductive Health Questionnaire (RHQ_J), and Sleep Disorders Questionnaire (SLQ_J). These datasets were then merged with left join using the unique participant identifier (SEQN).Participant identifiers were verified to be unique before linking, and absence of participant duplication was confirmed.
+Conducted by National Center for Health Statistics (NCHS), NHANES aims to collect data to assess the health and nutritional status of civilian, non-institutionalized adults and children in the U.S via surveys and interviews, lab tests, and standard physical exams (Chen et al., 2020). The data collected by NHANES utilizes sampling weights to enable nationally representative population estimates. Three datasets from the 2017–2018 survey cycle were used: 
+[Demographic Variables and Sample Weights (DEMO_J)](https://wwwn.cdc.gov/Nchs/Nhanes/2017-2018/DEMO_J.htm), 
+[Reproductive Health Questionnaire (RHQ_J)](https://wwwn.cdc.gov/Nchs/Nhanes/2017-2018/RHQ_J.htm), 
+and [Sleep Disorders Questionnaire (SLQ_J)](https://wwwn.cdc.gov/Nchs/Nhanes/2017-2018/SLQ_J.htm). These datasets were then merged with left join using the unique participant identifier (SEQN).Participant identifiers were verified to be unique before linking, and absence of participant duplication was confirmed.
 
 ### Study Population and Eligibility Criteria
 The study population was restricted to women aged 20 years and older. Participants were eligible if their self-reported menstrual history could be classified into either the recent-period or menopause group.
@@ -48,7 +62,7 @@ All population estimates and inferential analyses accounted for the complex, mul
 I used the Two-year MEC examination weights (WTMEC2YR) because the reproductive health questionnaire was administered at the MEC (NCHS, 2020b). These weights accounted for unequal selection probabilities and survey nonresponse. Primary sampling units (SDMVPSU) and sampling strata (SDMVSTRA) were incorporated to account for clustering and stratification in variance estimation.
 The survey design was constructed before restricting the sample to eligible participants, preserving the relevant sampling design information (Chen et al., 2020). This approach enabled population-level estimation for the defined study population.
 
-### Statistical Analysis	170
+### Statistical Analysis
 
 Descriptive statistics were calculated separately for each menstrual-history group. Sample characteristics were summarized using unweighted participant counts and percentages, survey-weighted mean age and weekday sleep duration with 95% confidence intervals (CIs), and survey-weighted standard deviations of sleep duration.
 
@@ -120,10 +134,10 @@ stopifnot(nrow(combined) == nrow(demographics))
 ```
 
 ```{r}
-# identifying females 20+
-
 #| label: study-population
 #| include: false
+
+#identifying females 20+
 
 # Restrict the preliminary sample to adult women
 women <- combined |>
@@ -349,10 +363,10 @@ degf(analytic_design)
 ```
 
 ```{r}
-#decriptive stats
-
 #| label: descriptive-statistics
 #| include: false
+
+#decriptive stats
 
 # Calculate weighted mean age by menstrual-history group
 age_summary <- svyby(
@@ -484,8 +498,6 @@ menopause_result
 adjusted_difference_minutes
 ```
 
-Create a diagnostic dataset containing the fitted values and residuals.
-
 ```{r}
 #| label: regression-diagnostics
 #| include: false
@@ -553,7 +565,7 @@ kable(
 )
 ```
 
-The survey-weighted mean age was 34.55 (95% CI [33.75, 35.35]) years in the recent-period group and 63.74 years (95% CI [62.57, 64.91]) in the menopause group. Even with this difference, weighted mean weekday sleep duration were simlar between groups. Women in the recent-period group reported a mean sleep duration of 7.76 hours (95% CI [7.67, 7.84]), compared with 7.72 hours (95% CI [7.57, 7.87]) in the menopause group. Sleep-duration variability was slightly larger in the menopause group (SD = 1.43 hours) than in the recent-period group (SD = 1.38 hours). The demographic and sleep characteristics of both menstrual-history groups are shown in @tbl-descriptive. 
+The survey-weighted mean age was 34.55 (95% CI [33.75, 35.35]) years in the recent-period group and 63.74 years (95% CI [62.57, 64.91]) in the menopause group. Even with this difference, weighted mean weekday sleep duration were similar between groups. Women in the recent-period group reported a mean sleep duration of 7.76 hours (95% CI [7.67, 7.84]), compared with 7.72 hours (95% CI [7.57, 7.87]) in the menopause group. Sleep-duration variability was slightly larger in the menopause group (SD = 1.43 hours) than in the recent-period group (SD = 1.38 hours). The demographic and sleep characteristics of both menstrual-history groups are shown in @tbl-descriptive. 
 
 ```{r}
 #| label: tbl-descriptive
@@ -1064,10 +1076,10 @@ Both estimates were small and statistically nonsignificant, not providing suffic
 ### Interpretations of Findings
 
 The lack of a statistically significant difference in weekday sleep duration differs with literature showing increased sleep disturbances during menopause. 
-An analysis of the Study of Women's Health Across the Nation (SWAN) found that difficulties going to and staying asleep worsened as women progressed through menopause (Kravitz et al., 2008). 
-However, sleep disturbances and sleep duration are two different measurments of sleep health. 
+An SWAN analysis found that difficulties going to and staying asleep worsened as women progressed through menopause (Kravitz et al., 2008). 
+However, sleep disturbances and sleep duration are two different measurements of sleep health. 
 Another longitudinal SWAN study found that measured sleep duration did not differ significantly across menopausal status, despite altered physiological activity during sleep (Matthews et al., 2021). 
-Women may therefore experience poorer sleep quality without experience shorter sleep lengths. This would then suggest that weekday sleep duration alone is not sufficient to characterize menopause-related sleep disturbances.
+Women may therefore experience poorer sleep quality without experiencing shorter sleep lengths. This would then suggest that weekday sleep duration alone is not sufficient to characterize menopause-related sleep disturbances.
 
 Age was cautiously considered a potential confounder because of its association with reproductive aging and sleep characteristics. Past research has reported decrease in sleep time, sleep efficiency, and slow-wave sleep with age (Ohayon et al., 2004). 
 Women in the menopause group were around 29 years older, on average, than those in the recent-period group. Although age adjustment reversed the estimated association, this did not establish that age was a confounder or that menopause was associated with longer sleep duration. 
@@ -1082,6 +1094,8 @@ Second, sleep duration was from self-reported sleep and wake times, introducing 
 
 There may be biological changes associated with menopause that may influence aspects of sleep not accounted for in this analysis. During menopause, decreased estradiol and increasing follicle-stimulating hormone concentrations may be associated with sleep disturbances. These hormonal changes may cause commonly known menopause symptoms including hot flashes and night sweats, which can interrupt sleep continuity (Baker et al., 2018).
 
+Residual confounding may also remain because the analysis did not account for employment schedules, medication use, socioeconomic circumstances, or underlying health conditions. Additionally, the slight curvature observed in the regression diagnostics suggests that linear adjustment may not fully capture the relationship between age and sleep duration.
+
 ### Future Research
 
 Future research should consider  longitudinal designs following women through perimenopause and postmenopause and clearly classifying thier menopausal stage. Repeated assessments and measurement of reproductive hormones, menstrual patterns, and vasomotor symptoms could improve reproductive-stage classification. To ensure objective sleep measurements, actigraphy or polysomnography, combined with validated sleep-quality questionnaires, could provide a more comprehensive assessment of sleep health.
@@ -1090,29 +1104,32 @@ Future research should consider  longitudinal designs following women through pe
 
 Neither analysis provided sufficient evidence of an association between menstrual history and weekday sleep duration. Limited age overlap warrants caution when interpreting the adjusted estimate. Future investigations should examine multiple dimensions of sleep health to better characterize menopause-related sleep changes.
 
-## Reference
-Chen, T. C., Clark, J., Riddles, M. K., Mohadjer, L. K., & Fakhouri, T. H. I. (2020). National Health and Nutrition Examination Survey, 2015-2018: Sample Design and Estimation Procedures. Vital and health statistics. Series 2, Data evaluation and methods research, (184), 1–35.
+## References
 
+Baker, F. C., de Zambotti, M., Colrain, I. M., & Bei, B. (2018). Sleep problems during the menopausal transition: Prevalence, impact, and management challenges. *Nature and Science of Sleep, 10*, 73–95. https://doi.org/10.2147/NSS.S125807
 
-National Center for Health Statistics. (2020a). National Health and Nutrition Examination Survey 2017–2018: Demographic variables and sample weights (DEMO_J). Centers for Disease Control and Prevention.
+Chen, T. C., Clark, J., Riddles, M. K., Mohadjer, L. K., & Fakhouri, T. H. I. (2020). National Health and Nutrition Examination Survey, 2015–2018: Sample design and estimation procedures. *Vital and Health Statistics. Series 2, Data Evaluation and Methods Research*, (184), 1–35.
 
+Harlow, S. D., Gass, M., Hall, J. E., Lobo, R., Maki, P., Rebar, R. W., Sherman, S., Sluss, P. M., de Villiers, T. J., & STRAW + 10 Collaborative Group. (2012). Executive summary of the Stages of Reproductive Aging Workshop + 10: Addressing the unfinished agenda of staging reproductive aging. *The Journal of Clinical Endocrinology & Metabolism, 97*(4), 1159–1168. https://doi.org/10.1210/jc.2011-3362
 
-National Center for Health Statistics. (2020b). National Health and Nutrition Examination Survey 2017–2018: Reproductive health (RHQ_J). Centers for Disease Control and Prevention.
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70.
 
+Itani, O., Jike, M., Watanabe, N., & Kaneita, Y. (2017). Short sleep duration and health outcomes: A systematic review, meta-analysis, and meta-regression. *Sleep Medicine, 32*, 246–256. https://doi.org/10.1016/j.sleep.2016.08.006
 
-National Center for Health Statistics. (2020c). National Health and Nutrition Examination Survey 2017–2018: Sleep disorders (SLQ_J). Centers for Disease Control and Prevention.
+Kravitz, H. M., Zhao, X., Bromberger, J. T., Gold, E. B., Hall, M. H., Matthews, K. A., & Sowers, M. R. (2008). Sleep disturbance during the menopausal transition in a multi-ethnic community sample of women. *Sleep, 31*(7), 979–990.
 
+Lumley, T. (2004). Analysis of complex survey samples. *Journal of Statistical Software, 9*(8), 1–19. https://doi.org/10.18637/jss.v009.i08
 
-Lumley, T. (2004). Analysis of Complex Survey Samples. Journal of Statistical Software, 9(8), 1–19. https://doi.org/10.18637/jss.v009.i08
+Mallampalli, M. P., & Carter, C. L. (2014). Exploring sex and gender differences in sleep health: A Society for Women's Health Research report. *Journal of Women's Health, 23*(7), 553–562. https://doi.org/10.1089/jwh.2014.4816
 
+Matthews, K. A., Lee, L., Kravitz, H. M., Joffe, H., Neal-Perry, G., Swanson, L. M., Evans, M. A., & Hall, M. H. (2021). Influence of the menopausal transition on polysomnographic sleep characteristics: A longitudinal analysis. *Sleep, 44*(11), Article zsab139. https://doi.org/10.1093/sleep/zsab139
 
-Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65–70.
+National Center for Health Statistics. (2020a). *National Health and Nutrition Examination Survey 2017–2018: Demographic variables and sample weights (DEMO_J).* Centers for Disease Control and Prevention. https://wwwn.cdc.gov/Nchs/Nhanes/2017-2018/DEMO_J.htm
 
-Kravitz, H. M., Zhao, X., Bromberger, J. T., Gold, E. B., Hall, M. H., Matthews, K. A., & Sowers, M. R. (2008). Sleep disturbance during the menopausal transition in a multi-ethnic community sample of women. Sleep, 31(7), 979–990.
+National Center for Health Statistics. (2020b). *National Health and Nutrition Examination Survey 2017–2018: Reproductive health (RHQ_J).* Centers for Disease Control and Prevention. https://wwwn.cdc.gov/Nchs/Nhanes/2017-2018/RHQ_J.htm
 
+National Center for Health Statistics. (2020c). *National Health and Nutrition Examination Survey 2017–2018: Sleep disorders (SLQ_J).* Centers for Disease Control and Prevention. https://wwwn.cdc.gov/Nchs/Nhanes/2017-2018/SLQ_J.htm
 
-Matthews, K. A., Lee, L., Kravitz, H. M., Joffe, H., Neal-Perry, G., Swanson, L. M., Evans, M. A., & Hall, M. H. (2021). Influence of the menopausal transition on polysomnographic sleep characteristics: A longitudinal analysis. Sleep, 44(11), zsab139. https://doi.org/10.1093/sleep/zsab139
+Ohayon, M. M., Carskadon, M. A., Guilleminault, C., & Vitiello, M. V. (2004). Meta-analysis of quantitative sleep parameters from childhood to old age in healthy individuals: Developing normative sleep values across the human lifespan. *Sleep, 27*(7), 1255–1273. https://doi.org/10.1093/sleep/27.7.1255
 
-Ohayon, M. M., Carskadon, M. A., Guilleminault, C., & Vitiello, M. V. (2004). Meta-analysis of quantitative sleep parameters from childhood to old age in healthy individuals: Developing normative sleep values across the human lifespan. Sleep, 27(7), 1255–1273. https://doi.org/10.1093/sleep/27.7.1255
-
-Baker, F. C., de Zambotti, M., Colrain, I. M., & Bei, B. (2018). Sleep problems during the menopausal transition: Prevalence, impact, and management challenges. Nature and Science of Sleep, 10, 73–95. https://doi.org/10.2147/NSS.S125807
+Watson, N. F., Badr, M. S., Belenky, G., Bliwise, D. L., Buxton, O. M., Buysse, D., Dinges, D. F., Gangwisch, J., Grandner, M. A., Kushida, C., Malhotra, R. K., Martin, J. L., Patel, S. R., Quan, S. F., & Tasali, E. (2015). Recommended amount of sleep for a healthy adult: A joint consensus statement of the American Academy of Sleep Medicine and Sleep Research Society. Sleep, 38(6), 843–844. https://doi.org/10.5665/sleep.4716
