@@ -1000,9 +1000,6 @@ ggplot(
 ```
 
 
-
-
-
 ```{r}
 #| label: fig-model-comparison
 #| fig-cap: "Unadjusted and age-adjusted mean differences in weekday sleep duration between menstrual-history groups."
@@ -1044,21 +1041,6 @@ ggplot(
     y = NULL
   ) +
   theme_minimal()
-```
-
-
-```{r}
-#| echo: false
-#sample_flow
-#group_counts
-#age_summary
-#sleep_summary
-#sleep_sd
-#age_ranges
-#age_overlap
-#primary_test
-#summary(adjusted_model)
-#main_results
 ```
 
 \clearpage
