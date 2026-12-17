@@ -1061,6 +1061,35 @@ The unadjusted analysis indicated that women in the menopause group slept approx
 After age adjustment, this difference reversed to 4.6 minutes longer. 
 Both estimates were small and statistically nonsignificant, not providing sufficient evidence for an association.
 
+### Interpretations of Findings
+
+The lack of a statistically significant difference in weekday sleep duration differs with literature showing increased sleep disturbances during menopause. 
+An analysis of the Study of Women's Health Across the Nation (SWAN) found that difficulties going to and staying asleep worsened as women progressed through menopause (Kravitz et al., 2008). 
+However, sleep disturbances and sleep duration are two different measurments of sleep health. 
+Another longitudinal SWAN study found that measured sleep duration did not differ significantly across menopausal status, despite altered physiological activity during sleep (Matthews et al., 2021). 
+Women may therefore experience poorer sleep quality without experience shorter sleep lengths. This would then suggest that weekday sleep duration alone is not sufficient to characterize menopause-related sleep disturbances.
+
+Age was cautiously considered a potential confounder because of its association with reproductive aging and sleep characteristics. Past research has reported decrease in sleep time, sleep efficiency, and slow-wave sleep with age (Ohayon et al., 2004). 
+Women in the menopause group were around 29 years older, on average, than those in the recent-period group. Although age adjustment reversed the estimated association, this did not establish that age was a confounder or that menopause was associated with longer sleep duration. 
+The adjusted confidence interval was also considerably wider. Only 36.3% of participants fell within the overlapping observed age range of 43–63 years, so direct comparisons between similarly aged women was limited, so the adjusted estimate depended more heavily on model assumptions. 
+
+### Limitations
+
+One strength this analysis has is the substantial population-based analytic sample of 1,874 participants. Incorporating NHANES sampling weights, strata, and primary sampling units accounted for the complex survey design and supported population-level inference. Conducting unadjusted and age-adjusted analyses allowed examination of the association before and after accounting for age. Holm correction controlled the family-wise error rate, while model diagnostics and age-overlap assessments identified potential analytical limitations.
+
+There are a few limitations to consider. First, the cross-sectional design prevents causal conclusions and assessment of within-person sleep changes across menopause. 
+Second, sleep duration was from self-reported sleep and wake times, introducing potential measurement error and limiting assessment of actual time spent asleep. Self-reported menstrual history also limited precise reproductive-stage classification, potentially grouping perimenopausal and premenopausal women together.
+
+There may be biological changes associated with menopause that may influence aspects of sleep not accounted for in this analysis. During menopause, decreased estradiol and increasing follicle-stimulating hormone concentrations may be associated with sleep disturbances. These hormonal changes may cause commonly known menopause symptoms including hot flashes and night sweats, which can interrupt sleep continuity (Baker et al., 2018).
+
+### Future Research
+
+Future research should consider  longitudinal designs following women through perimenopause and postmenopause and clearly classifying thier menopausal stage. Repeated assessments and measurement of reproductive hormones, menstrual patterns, and vasomotor symptoms could improve reproductive-stage classification. To ensure objective sleep measurements, actigraphy or polysomnography, combined with validated sleep-quality questionnaires, could provide a more comprehensive assessment of sleep health.
+
+### Conclusion
+
+Neither analysis provided sufficient evidence of an association between menstrual history and weekday sleep duration. Limited age overlap warrants caution when interpreting the adjusted estimate. Future investigations should examine multiple dimensions of sleep health to better characterize menopause-related sleep changes.
+
 ## Reference
 Chen, T. C., Clark, J., Riddles, M. K., Mohadjer, L. K., & Fakhouri, T. H. I. (2020). National Health and Nutrition Examination Survey, 2015-2018: Sample Design and Estimation Procedures. Vital and health statistics. Series 2, Data evaluation and methods research, (184), 1–35.
 
@@ -1078,3 +1107,12 @@ Lumley, T. (2004). Analysis of Complex Survey Samples. Journal of Statistical So
 
 
 Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65–70.
+
+Kravitz, H. M., Zhao, X., Bromberger, J. T., Gold, E. B., Hall, M. H., Matthews, K. A., & Sowers, M. R. (2008). Sleep disturbance during the menopausal transition in a multi-ethnic community sample of women. Sleep, 31(7), 979–990.
+
+
+Matthews, K. A., Lee, L., Kravitz, H. M., Joffe, H., Neal-Perry, G., Swanson, L. M., Evans, M. A., & Hall, M. H. (2021). Influence of the menopausal transition on polysomnographic sleep characteristics: A longitudinal analysis. Sleep, 44(11), zsab139. https://doi.org/10.1093/sleep/zsab139
+
+Ohayon, M. M., Carskadon, M. A., Guilleminault, C., & Vitiello, M. V. (2004). Meta-analysis of quantitative sleep parameters from childhood to old age in healthy individuals: Developing normative sleep values across the human lifespan. Sleep, 27(7), 1255–1273. https://doi.org/10.1093/sleep/27.7.1255
+
+Baker, F. C., de Zambotti, M., Colrain, I. M., & Bei, B. (2018). Sleep problems during the menopausal transition: Prevalence, impact, and management challenges. Nature and Science of Sleep, 10, 73–95. https://doi.org/10.2147/NSS.S125807
